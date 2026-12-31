@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lịch Vạn Niên Việt Nam (2026 – 2050)</title>
+  <meta name="description" content="Bộ Lịch 12 tháng và Lịch Vạn Niên Việt Nam theo thời gian thực từ năm 2026 đến 2050 với đầy đủ Âm lịch, Can Chi, Ngũ Hành Nạp Âm, Ngày/Giờ Hoàng Đạo, 12 Trực, 24 Tiết Khí, Lễ Tết cổ truyền và Sổ Ghi Chú từng ngày.">
+  <!-- PWA & iOS Safari -->
+  <meta name="theme-color" content="#8B1A1A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lịch Vạn Niên">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Nền họa tiết Trống Đồng Đông Sơn tinh tế -->
+  <div class="bg-drum-pattern" aria-hidden="true"></div>
+
+  <!-- Thanh tiêu đề lễ hội truyền thống Việt -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-ornament header-ornament--left" aria-hidden="true">
+        <svg viewBox="0 0 80 80" class="corner-svg">
+          <path d="M6 74 V26 Q6 6 26 6 H74" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M16 74 V32 Q16 16 32 16 H74" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.75"/>
+          <circle cx="28" cy="28" r="5" fill="currentColor" opacity="0.9"/>
+          <circle cx="46" cy="18" r="2.2" fill="currentColor" opacity="0.7"/>
+          <circle cx="18" cy="46" r="2.2" fill="currentColor" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <div class="brand-area">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="drum-icon">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#F3D37A" stroke-width="2.5"/>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="50" cy="50" r="26" fill="none" stroke="#F3D37A" stroke-width="1.5"/>
+            <!-- Ngôi sao 12 cánh cách điệu -->
+            <polygon points="50,14 55,34 73,24 62,42 82,42 64,52 76,70 57,60 50,82 43,60 24,70 36,52 18,42 38,42 27,24 45,34" fill="#F3D37A" opacity="0.92"/>
+            <circle cx="50" cy="50" r="10" fill="#8B1A1A" stroke="#F3D37A" stroke-width="1.5"/>
+            <text id="emblem-han" x="50" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#F3D37A" font-family="serif">丁未</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <p class="brand-subtitle" id="brand-subtitle">Xuân Đinh Mùi • Thiên Hà Thủy • Lịch Cổ Truyền 2027–2050</p>
+          <h1 class="brand-title" id="brand-title">LỊCH VẠN NIÊN 2027</h1>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="live-clock-badge" id="live-clock-badge">
+          <span class="countdown-label" id="live-clock-date">Hôm nay</span>
+          <span class="countdown-value live-clock-time" id="live-clock-time">--:--:--</span>
+          <span class="live-hour-chi" id="live-hour-chi"></span>
+        </div>
+        <div class="countdown-badge" id="tet-countdown">
+          <span class="countdown-label" id="tet-countdown-label">Tết Nguyên Đán Đinh Mùi</span>
+          <span class="countdown-value" id="tet-countdown-text">06/02/2027</span>
+        </div>
+      </div>
+
+      <div class="header-ornament header-ornament--right" aria-hidden="true">
+        <svg viewBox="0 0 80 80" class="corner-svg corner-svg--flip">
+          <path d="M6 74 V26 Q6 6 26 6 H74" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M16 74 V32 Q16 16 32 16 H74" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.75"/>
+          <circle cx="28" cy="28" r="5" fill="currentColor" opacity="0.9"/>
+          <circle cx="46" cy="18" r="2.2" fill="currentColor" opacity="0.7"/>
+          <circle cx="18" cy="46" r="2.2" fill="currentColor" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Thanh điều hướng 4 chế độ xem -->
+    <nav class="main-nav" aria-label="Chế độ xem lịch">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab is-active" data-view="month" role="tab" aria-selected="true">
+          <span class="tab-icon" aria-hidden="true">🗓️</span>
+          <span>Lịch Tháng &amp; Tờ Block</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="year" role="tab" aria-selected="false">
+          <span class="tab-icon" aria-hidden="true">🏮</span>
+          <span id="tab-year-label">Toàn Cảnh 12 Tháng 2027</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="notes" role="tab" aria-selected="false">
+          <span class="tab-icon" aria-hidden="true">📒</span>
+          <span>Sổ Ghi Chú <span class="tab-badge" id="tab-notes-count">0</span></span>
+        </button>
+        <button type="button" class="nav-tab" data-view="tools" role="tab" aria-selected="false">
+          <span class="tab-icon" aria-hidden="true">📜</span>
+          <span>Đổi Ngày &amp; Lễ Tết / Tiết Khí</span>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <div class="year-switcher-inline" aria-label="Chọn năm">
+          <button type="button" class="btn-year-step" id="btn-prev-year" title="Năm trước">‹</button>
+          <select id="global-year-selector" class="select-year-nav" aria-label="Chọn năm"></select>
+          <button type="button" class="btn-year-step" id="btn-next-year" title="Năm sau">›</button>
+        </div>
+        <button type="button" class="btn-quick" id="btn-goto-today" title="Quay về đúng ngày hiện tại">📍 Hôm nay</button>
+        <button type="button" class="btn-quick btn-quick--gold" id="btn-goto-tet" title="Nhảy đến Mùng 1 Tết của năm đang chọn">🌸 Mùng 1 Tết</button>
+        <button type="button" class="btn-quick btn-quick--install" id="btn-install-pwa" title="Cài đặt Lịch Vạn Niên lên màn hình chính" hidden>📲 Cài App</button>
+        <button type="button" class="btn-quick" id="btn-print" title="In lịch hoặc xuất PDF">🖨️ In Lịch</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <!-- ========== VIEW 1: LỊCH THÁNG & TỜ LỊCH BLOCK CHI TIẾT ========== -->
+    <section id="view-month" class="view-section is-active" aria-label="Lịch Tháng và Tờ Lịch Block">
+      <div class="month-layout">
+        <!-- Cột trái: Tờ Lịch Block Truyền Thống -->
+        <aside class="block-column">
+          <article class="calendar-block" id="calendar-block-card">
+            <!-- Thanh ghim tờ lịch block -->
+            <div class="block-clamp">
+              <span class="clamp-ring"></span>
+              <span class="clamp-title">LỊCH BLOCK CỔ TRUYỀN</span>
+              <span class="clamp-ring"></span>
+            </div>
+
+            <!-- Đầu tờ lịch đỏ son -->
+            <div class="block-header">
+              <button type="button" class="block-nav-btn" id="btn-prev-day" aria-label="Ngày hôm trước" title="Ngày trước (Phím ←)">‹</button>
+              <div class="block-header-center">
+                <div class="block-solar-month" id="block-solar-month">THÁNG 1 NĂM 2027</div>
+                <div class="block-weekday" id="block-weekday">THỨ SÁU</div>
+              </div>
+              <button type="button" class="block-nav-btn" id="btn-next-day" aria-label="Ngày hôm sau" title="Ngày sau (Phím →)">›</button>
+            </div>
+
+            <!-- Con số Dương lịch cỡ lớn -->
+            <div class="block-body">
+              <div class="hoa-mai-deco hoa-mai-deco--left" aria-hidden="true">✿</div>
+              <div class="hoa-mai-deco hoa-mai-deco--right" aria-hidden="true">✿</div>
+
+              <div class="block-badges" id="block-badges"></div>
+              <div class="block-solar-day" id="block-solar-day">01</div>
+
+              <div class="block-holiday-banner" id="block-holiday-banner" hidden></div>
+
+              <!-- Ca dao / Danh ngôn -->
+              <blockquote class="block-quote">
+                <p id="block-quote-text"></p>
+                <footer id="block-quote-author"></footer>
+              </blockquote>
+            </div>
+
+            <!-- Chân tờ lịch Âm lịch & Can Chi -->
+            <div class="block-lunar-strip">
+              <div class="lunar-strip-box">
+                <span class="lunar-label">ÂM LỊCH</span>
+                <strong class="lunar-day-big" id="block-lunar-day">24</strong>
+                <span class="lunar-sub" id="block-lunar-month">Tháng Mười Một (Thiếu)</span>
+                <span class="lunar-year-tag" id="block-lunar-year">Năm Bính Ngọ</span>
+              </div>
+              <div class="lunar-divider" aria-hidden="true"></div>
+              <div class="canchi-strip-box">
+                <div class="canchi-row"><span>Năm</span><strong id="cc-year">Bính Ngọ</strong></div>
+                <div class="canchi-row"><span>Tháng</span><strong id="cc-month">Canh Tý</strong></div>
+                <div class="canchi-row"><span>Ngày</span><strong id="cc-day">Ất Mão</strong></div>
+                <div class="canchi-row"><span>Giờ đầu</span><strong id="cc-hour0">Bính Tý</strong></div>
+              </div>
+            </div>
+
+            <!-- Trạng thái Hoàng Đạo / Hắc Đạo & Tiết Khí -->
+            <div class="block-status-row">
+              <div class="status-pill" id="block-hoangdao-pill">
+                <span class="dot"></span>
+                <span id="block-thansat-text">Ngày Hoàng Đạo</span>
+              </div>
+              <div class="status-pill status-pill--term" id="block-solarterm-pill">
+                <span id="block-solarterm-text">Tiết Đông chí</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ghi chú cá nhân theo ngày -->
+          <div class="panel-card notes-card">
+            <div class="panel-card-header">
+              <h3>📝 Ghi chú ngày <span id="notes-date-label">01/01/2027</span></h3>
+              <span class="notes-day-count" id="notes-day-count">0 mục</span>
+            </div>
+            <form id="note-form" class="note-form note-form--enhanced">
+              <textarea id="note-input" rows="2" placeholder="Nhập ghi chú, lời nhắc, lịch họp, ngày giỗ, kỷ niệm..." maxlength="300"></textarea>
+              <div class="note-meta-row">
+                <input type="time" id="note-time" class="note-time-input" title="Giờ nhắc (không bắt buộc)">
+                <select id="note-category" class="note-cat-select" aria-label="Danh mục ghi chú">
+                  <option value="personal">Cá nhân</option>
+                  <option value="work">Công việc</option>
+                  <option value="family">Gia đình</option>
+                  <option value="event">Sự kiện / Giỗ chạp</option>
+                  <option value="important">Quan trọng</option>
+                </select>
+              </div>
+              <div class="note-btn-row">
+                <button type="submit" class="btn-submit" id="note-submit-btn">💾 Lưu ghi chú</button>
+                <button type="button" class="btn-cancel-edit" id="note-cancel-edit" hidden>Hủy sửa</button>
+              </div>
+            </form>
+            <ul class="notes-list" id="notes-list"></ul>
+          </div>
+        </aside>
+
+        <!-- Cột phải: Lưới Lịch Tháng & Chi Tiết Vạn Niên -->
+        <div class="calendar-column">
+          <!-- Lưới lịch tháng -->
+          <div class="panel-card month-grid-card">
+            <div class="month-toolbar">
+              <div class="month-nav-group">
+                <button type="button" class="icon-btn" id="btn-prev-month" aria-label="Tháng trước">‹</button>
+                <div class="month-title-wrap">
+                  <h2 id="grid-month-title">Tháng 1, 2027</h2>
+                  <p id="grid-month-subtitle">Tháng 11 – 12 Âm lịch • Năm Bính Ngọ</p>
+                </div>
+                <button type="button" class="icon-btn" id="btn-next-month" aria-label="Tháng sau">›</button>
+              </div>
+
+              <div class="month-filter-group">
+                <select id="month-selector" class="select-traditional" aria-label="Chọn tháng">
+                  <option value="1">Tháng 1</option>
+                  <option value="2">Tháng 2</option>
+                  <option value="3">Tháng 3</option>
+                  <option value="4">Tháng 4</option>
+                  <option value="5">Tháng 5</option>
+                  <option value="6">Tháng 6</option>
+                  <option value="7">Tháng 7</option>
+                  <option value="8">Tháng 8</option>
+                  <option value="9">Tháng 9</option>
+                  <option value="10">Tháng 10</option>
+                  <option value="11">Tháng 11</option>
+                  <option value="12">Tháng 12</option>
+                </select>
+                <select id="year-selector" class="select-traditional" aria-label="Chọn năm"></select>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="chk-highlight-hd">
+                  <span>Nổi bật Hoàng Đạo</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Thanh chọn nhanh 12 tháng -->
+            <div class="quick-months-bar" id="quick-months-bar" aria-label="Chọn nhanh tháng"></div>
+
+            <!-- Tên thứ -->
+            <div class="weekday-header">
+              <div>Thứ 2</div>
+              <div>Thứ 3</div>
+              <div>Thứ 4</div>
+              <div>Thứ 5</div>
+              <div>Thứ 6</div>
+              <div class="is-sat">Thứ 7</div>
+              <div class="is-sun">Chủ Nhật</div>
+            </div>
+
+            <!-- Các ô ngày -->
+            <div class="days-grid" id="days-grid"></div>
+
+            <!-- Chú giải màu sắc -->
+            <div class="grid-legend">
+              <span class="legend-item"><i class="leg-dot leg-dot--today"></i> Hôm nay</span>
+              <span class="legend-item"><i class="leg-dot leg-dot--hd"></i> Hoàng Đạo</span>
+              <span class="legend-item"><i class="leg-dot leg-dot--hac"></i> Hắc Đạo</span>
+              <span class="legend-item"><i class="leg-dot leg-dot--lunar"></i> Mùng 1 / Rằm ÂL</span>
+              <span class="legend-item"><i class="leg-dot leg-dot--holiday"></i> Lễ Tết Việt Nam</span>
+              <span class="legend-item"><i class="leg-dot leg-dot--term"></i> Giao Tiết Khí</span>
+              <span class="legend-item"><i class="leg-dot leg-dot--note"></i> Có ghi chú</span>
+            </div>
+          </div>
+
+          <!-- Bảng Chi Tiết Vạn Niên của ngày đang chọn -->
+          <div class="panel-card almanac-detail-card">
+            <div class="panel-card-header">
+              <h3>☯️ Chi Tiết Lịch Vạn Niên — <span id="almanac-date-heading">01/01/2027</span></h3>
+              <span class="napam-badge" id="detail-napam-badge">Nạp Âm: Đại Khê Thủy</span>
+            </div>
+
+            <div class="almanac-grid">
+              <!-- Giờ Hoàng Đạo -->
+              <div class="almanac-box almanac-box--wide">
+                <div class="box-title">⏰ 6 Giờ Hoàng Đạo trong ngày</div>
+                <div class="hd-hours-list" id="detail-hd-hours"></div>
+              </div>
+
+              <!-- 12 Trực -->
+              <div class="almanac-box">
+                <div class="box-title">🧭 Trực Kiến Trừ</div>
+                <div class="box-value-row">
+                  <strong id="detail-truc-name">Trực Thành</strong>
+                  <span class="tag-pill" id="detail-truc-rating">Đại cát</span>
+                </div>
+                <p class="box-desc"><b>Nên:</b> <span id="detail-truc-should"></span></p>
+                <p class="box-desc"><b>Kiêng:</b> <span id="detail-truc-avoid"></span></p>
+              </div>
+
+              <!-- Thần Sát & Nạp Âm -->
+              <div class="almanac-box">
+                <div class="box-title">✨ Thần Sát &amp; Ngũ Hành</div>
+                <div class="box-value-row">
+                  <strong id="detail-thansat-name">Thanh Long</strong>
+                  <span class="tag-pill" id="detail-thansat-type">Hoàng Đạo</span>
+                </div>
+                <p class="box-desc" id="detail-thansat-note"></p>
+                <p class="box-desc"><b>Nạp Âm năm:</b> <span id="detail-napam-year"></span></p>
+              </div>
+
+              <!-- Hướng xuất hành -->
+              <div class="almanac-box">
+                <div class="box-title">🏮 Hướng Xuất Hành</div>
+                <div class="kv-list">
+                  <div><span>Hỷ Thần (tình duyên, niềm vui):</span> <strong id="detail-hy-than"></strong></div>
+                  <div><span>Tài Thần (tài lộc, công việc):</span> <strong id="detail-tai-than"></strong></div>
+                  <div><span>Hắc Thần (nên tránh):</span> <strong id="detail-hac-than"></strong></div>
+                </div>
+              </div>
+
+              <!-- Tuổi xung khắc & Tiết khí -->
+              <div class="almanac-box">
+                <div class="box-title">🌾 Tuổi Hợp / Xung &amp; Tiết Khí</div>
+                <div class="kv-list">
+                  <div><span>Tuổi xung khắc ngày:</span> <strong id="detail-tuoi-xung"></strong></div>
+                  <div><span>Tuổi tam hợp:</span> <strong id="detail-tuoi-hop"></strong></div>
+                  <div><span>Tiết khí:</span> <strong id="detail-solar-term"></strong></div>
+                </div>
+                <p class="box-desc" id="detail-solar-term-desc"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== VIEW 2: TOÀN CẢNH 12 THÁNG ========== -->
+    <section id="view-year" class="view-section" aria-label="Toàn cảnh 12 tháng">
+      <div class="year-banner">
+        <div>
+          <h2 id="year-banner-title">Tờ Lịch Toàn Cảnh 12 Tháng — Năm 2027 (Đinh Mùi)</h2>
+          <p id="year-banner-subtitle">Nhấn vào bất kỳ ngày nào để mở Tờ Lịch Block và ghi chú. Hỗ trợ in đẹp trên khổ A4/A3 ngang.</p>
+        </div>
+        <div class="year-banner-actions">
+          <button type="button" class="btn-year-banner" id="btn-yearview-prev">‹ Năm trước</button>
+          <button type="button" class="btn-year-banner" id="btn-yearview-next">Năm sau ›</button>
+          <button type="button" class="btn-print-year" id="btn-print-year">🖨️ In Bộ Lịch 12 Tháng</button>
+        </div>
+      </div>
+      <div class="year-grid" id="year-grid"></div>
+    </section>
+
+    <!-- ========== VIEW 3: SỔ GHI CHÚ TOÀN BỘ (2026–2050) ========== -->
+    <section id="view-notes" class="view-section" aria-label="Sổ Ghi Chú Toàn Bộ 2026–2050">
+      <div class="panel-card notes-hub-card">
+        <div class="panel-card-header">
+          <h3 id="notes-hub-title">📒 Sổ Ghi Chú Cá Nhân (2026–2050)</h3>
+          <div class="notes-hub-backup">
+            <button type="button" class="btn-backup" id="btn-export-notes">📤 Xuất sao lưu (.json)</button>
+            <button type="button" class="btn-backup" id="btn-import-notes">📥 Nhập sao lưu (.json)</button>
+            <input type="file" id="input-import-notes" accept=".json,application/json" hidden>
+          </div>
+        </div>
+
+        <div class="notes-hub-toolbar">
+          <input type="search" id="notes-search" class="notes-search-input" placeholder="Tìm kiếm nội dung ghi chú...">
+          <select id="notes-filter-year" class="select-traditional" aria-label="Lọc theo năm"></select>
+          <select id="notes-filter-cat" class="select-traditional" aria-label="Lọc theo danh mục">
+            <option value="all">Tất cả danh mục</option>
+            <option value="personal">Cá nhân</option>
+            <option value="work">Công việc</option>
+            <option value="family">Gia đình</option>
+            <option value="event">Sự kiện / Giỗ chạp</option>
+            <option value="important">Quan trọng</option>
+          </select>
+          <span class="badge-count" id="notes-hub-summary">0 ghi chú</span>
+        </div>
+
+        <div class="notes-hub-list" id="notes-hub-list"></div>
+      </div>
+    </section>
+
+    <!-- ========== VIEW 3: ĐỔI NGÀY ÂM ↔ DƯƠNG & LỄ TẾT / TIẾT KHÍ ========== -->
+    <section id="view-tools" class="view-section" aria-label="Công cụ đổi ngày Âm Dương và tra cứu Lễ Tết Tiết Khí 2027">
+      <div class="tools-layout">
+        <!-- Bộ chuyển đổi Dương -> Âm và Âm -> Dương -->
+        <div class="panel-card converter-card">
+          <div class="panel-card-header">
+            <h3>🔄 Chuyển Đổi Ngày Dương ↔ Âm (1900–2100)</h3>
+          </div>
+          <div class="converter-grid">
+            <form id="form-s2l" class="conv-box">
+              <h4>Dương lịch → Âm lịch</h4>
+              <div class="conv-inputs">
+                <label>Ngày <input type="number" id="s2l-day" min="1" max="31" value="6" required></label>
+                <label>Tháng <input type="number" id="s2l-month" min="1" max="12" value="2" required></label>
+                <label>Năm <input type="number" id="s2l-year" min="1900" max="2100" value="2027" required></label>
+              </div>
+              <button type="submit" class="btn-submit">Đổi sang Âm lịch</button>
+              <div class="conv-result" id="s2l-result"></div>
+            </form>
+
+            <form id="form-l2s" class="conv-box">
+              <h4>Âm lịch → Dương lịch</h4>
+              <div class="conv-inputs">
+                <label>Ngày <input type="number" id="l2s-day" min="1" max="30" value="1" required></label>
+                <label>Tháng <input type="number" id="l2s-month" min="1" max="12" value="1" required></label>
+                <label>Năm <input type="number" id="l2s-year" min="1900" max="2100" value="2027" required></label>
+              </div>
+              <label class="toggle-chip conv-leap">
+                <input type="checkbox" id="l2s-leap">
+                <span>Tháng nhuận</span>
+              </label>
+              <button type="submit" class="btn-submit">Đổi sang Dương lịch</button>
+              <div class="conv-result" id="l2s-result"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Danh sách Lễ Tết & 24 Tiết khí 2027 -->
+        <div class="tables-grid">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3 id="tools-holidays-title">🎊 Ngày Lễ Lớn &amp; Tết Cổ Truyền 2027</h3>
+              <span class="badge-count" id="holidays-count"></span>
+            </div>
+            <div class="scroll-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Dương lịch</th>
+                    <th>Âm lịch</th>
+                    <th>Sự kiện / Lễ Tết</th>
+                  </tr>
+                </thead>
+                <tbody id="holidays-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3 id="tools-terms-title">🌿 24 Tiết Khí Năm 2027 (Giờ Việt Nam UTC+7)</h3>
+              <span class="badge-count">24 Tiết</span>
+            </div>
+            <div class="scroll-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Dương lịch</th>
+                    <th>Âm lịch</th>
+                    <th>Tiết khí &amp; Ý nghĩa</th>
+                  </tr>
+                </thead>
+                <tbody id="terms-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-range-text">Lịch Vạn Niên Việt Nam 2026–2050 • Thuật toán Thiên văn Hồ Ngọc Đức (UTC+7) • Ghi chú lưu cục bộ trên trình duyệt, hỗ trợ sao lưu JSON.</p>
+    <p class="footer-wish">Kính chúc Anh HungBac &amp; Gia Đình muôn năm An Khang — Thịnh Vượng — Vạn Sự Như Ý 🏮</p>
+  </footer>
+
+  <!-- Thanh điều hướng đáy cố định cho điện thoại (PWA) -->
+  <nav class="mobile-bottom-nav" aria-label="Điều hướng di động">
+    <button type="button" class="mnav-item is-active" data-view="month">
+      <span class="mnav-icon" aria-hidden="true">🗓️</span>
+      <span class="mnav-label">Tháng</span>
+    </button>
+    <button type="button" class="mnav-item" data-view="year">
+      <span class="mnav-icon" aria-hidden="true">🏮</span>
+      <span class="mnav-label">12 Tháng</span>
+    </button>
+    <button type="button" class="mnav-item" data-view="notes">
+      <span class="mnav-icon" aria-hidden="true">📒</span>
+      <span class="mnav-label">Ghi chú</span>
+      <span class="mnav-badge" id="mobile-notes-count" hidden>0</span>
+    </button>
+    <button type="button" class="mnav-item" data-view="tools">
+      <span class="mnav-icon" aria-hidden="true">📜</span>
+      <span class="mnav-label">Tra cứu</span>
+    </button>
+  </nav>
+
+  <!-- Toast hướng dẫn cài đặt PWA trên iOS / thông báo nhanh -->
+  <div class="pwa-toast" id="pwa-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="lunar-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
