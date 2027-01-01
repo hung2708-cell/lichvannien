@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <!-- Nền họa tiết Trống Đồng Đông Sơn tinh tế -->
@@ -181,6 +181,15 @@
               <div class="status-pill status-pill--term" id="block-solarterm-pill">
                 <span id="block-solarterm-text">Tiết Đông chí</span>
               </div>
+            </div>
+
+            <!-- Ghi chú nhanh hiển thị ngay tại ngày đang chọn -->
+            <div class="block-quick-notes" id="block-quick-notes">
+              <div class="block-quick-notes-header">
+                <span class="block-quick-notes-title" id="block-quick-notes-title">📝 Ghi chú ngày này</span>
+                <button type="button" class="block-quick-notes-add" id="btn-block-add-note">+ Thêm ghi chú</button>
+              </div>
+              <ul class="block-quick-notes-list" id="block-quick-notes-list"></ul>
             </div>
           </article>
 

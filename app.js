@@ -9,6 +9,7 @@
 
   var LE = window.LunarEngine;
   var STORAGE_KEY = 'lich_van_nien_2027_notes_v1';
+  var UI_STATE_KEY = 'lich_van_nien_ui_state_v1';
   var nowBoot = new Date();
   var MIN_YEAR = Math.min(2026, nowBoot.getFullYear());
   var MAX_YEAR = 2050;
@@ -38,12 +39,57 @@
   };
   var lastRenderedTodayKey = dateKey(nowBoot.getDate(), nowBoot.getMonth() + 1, nowBoot.getFullYear());
 
+  function loadUIState() {
+    try {
+      var raw = sessionStorage.getItem(UI_STATE_KEY) || localStorage.getItem(UI_STATE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveUIState() {
+    try {
+      var payload = {
+        view: state.view,
+        selected: state.selected,
+        viewMonth: state.viewMonth,
+        viewYear: state.viewYear,
+        highlightHD: state.highlightHD,
+        scrollY: Math.round(window.scrollY || window.pageYOffset || 0)
+      };
+      var str = JSON.stringify(payload);
+      sessionStorage.setItem(UI_STATE_KEY, str);
+      localStorage.setItem(UI_STATE_KEY, str);
+    } catch (e) {
+      // ignore storage errors
+    }
+  }
+
+  var savedUI = loadUIState();
+  var validViews = { month: true, year: true, notes: true, tools: true };
+  var restoredView = savedUI && validViews[savedUI.view] ? savedUI.view : 'month';
+  var restoredYear = savedUI && savedUI.viewYear ? Math.min(MAX_YEAR, Math.max(MIN_YEAR, parseInt(savedUI.viewYear, 10) || initialDate.y)) : initialDate.y;
+  var restoredMonth = savedUI && savedUI.viewMonth ? Math.min(12, Math.max(1, parseInt(savedUI.viewMonth, 10) || initialDate.m)) : initialDate.m;
+  var restoredSelected = initialDate;
+  if (savedUI && savedUI.selected && savedUI.selected.y && savedUI.selected.m && savedUI.selected.d) {
+    var sy = Math.min(MAX_YEAR, Math.max(MIN_YEAR, parseInt(savedUI.selected.y, 10) || initialDate.y));
+    var sm = Math.min(12, Math.max(1, parseInt(savedUI.selected.m, 10) || initialDate.m));
+    var sdMax = new Date(sy, sm, 0).getDate();
+    var sd = Math.min(sdMax, Math.max(1, parseInt(savedUI.selected.d, 10) || initialDate.d));
+    restoredSelected = { d: sd, m: sm, y: sy };
+  }
+  var pendingRestoreScrollY = savedUI && typeof savedUI.scrollY === 'number' ? savedUI.scrollY : 0;
+
   var state = {
-    view: 'month', // 'month' | 'year' | 'notes' | 'tools'
-    selected: initialDate,
-    viewMonth: initialDate.m,
-    viewYear: initialDate.y,
-    highlightHD: false,
+    view: restoredView, // 'month' | 'year' | 'notes' | 'tools'
+    selected: restoredSelected,
+    viewMonth: restoredMonth,
+    viewYear: restoredYear,
+    highlightHD: !!(savedUI && savedUI.highlightHD),
     notes: loadNotes(),
     editingNoteId: null,
     toolsRenderedYear: null
@@ -336,10 +382,11 @@
     } else if (state.view === 'notes') {
       renderNotesHub();
     }
+    saveUIState();
   }
 
   // --- Chuyển tab ---
-  function switchView(viewName) {
+  function switchView(viewName, skipScrollReset) {
     state.view = viewName;
     var tabs = document.querySelectorAll('.nav-tab');
     for (var i = 0; i < tabs.length; i++) {
@@ -365,9 +412,10 @@
     } else if (viewName === 'tools') {
       renderToolsTables(state.viewYear);
     }
-    if (window.innerWidth <= 768) {
+    if (!skipScrollReset && window.innerWidth <= 768) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    saveUIState();
   }
 
   // --- Chọn ngày ---
@@ -395,6 +443,7 @@
         setTimeout(function () { input.focus(); }, 180);
       }
     }
+    saveUIState();
   }
 
   function shiftSelectedDay(delta) {
@@ -653,6 +702,29 @@
     var listEl = document.getElementById('notes-list');
     var items = state.notes[key] ? sortNotes(state.notes[key]) : [];
     document.getElementById('notes-day-count').textContent = items.length + ' mục';
+
+    // Hiển thị ghi chú nhanh ngay trên Tờ Lịch Block của ngày đang chọn
+    var bqTitle = document.getElementById('block-quick-notes-title');
+    var bqList = document.getElementById('block-quick-notes-list');
+    if (bqTitle) {
+      bqTitle.textContent = '📝 Ghi chú ' + formatDMY(s.d, s.m, s.y) + (items.length ? ' (' + items.length + ')' : '');
+    }
+    if (bqList) {
+      if (items.length === 0) {
+        bqList.innerHTML = '<li class="block-quick-note-empty">Chưa có ghi chú nào trong ngày này.</li>';
+      } else {
+        bqList.innerHTML = items
+          .map(function (n) {
+            return (
+              '<li class="block-quick-note-item' + (n.done ? ' is-done' : '') + '" data-cat="' + escapeHTML(n.category || 'personal') + '">' +
+              (n.time ? '<span class="block-quick-note-time">' + escapeHTML(n.time) + '</span>' : '') +
+              '<span>' + escapeHTML(n.text) + '</span>' +
+              '</li>'
+            );
+          })
+          .join('');
+      }
+    }
 
     if (items.length === 0) {
       listEl.innerHTML = '<li class="note-empty">Chưa có ghi chú nào cho ngày này. Nhấp đúp vào bất kỳ ô ngày nào để thêm nhanh!</li>';
@@ -1174,6 +1246,16 @@
 
     document.getElementById('btn-prev-day').addEventListener('click', function () { shiftSelectedDay(-1); });
     document.getElementById('btn-next-day').addEventListener('click', function () { shiftSelectedDay(1); });
+    var btnBlockAddNote = document.getElementById('btn-block-add-note');
+    if (btnBlockAddNote) {
+      btnBlockAddNote.addEventListener('click', function () {
+        var input = document.getElementById('note-input');
+        if (input) {
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(function () { input.focus(); }, 180);
+        }
+      });
+    }
 
     document.getElementById('btn-prev-month').addEventListener('click', function () {
       var m = state.viewMonth - 1;
@@ -1187,6 +1269,7 @@
       state.viewYear = y;
       updateHeaderForYear(y);
       renderAllMonthView();
+      saveUIState();
     });
     document.getElementById('btn-next-month').addEventListener('click', function () {
       var m = state.viewMonth + 1;
@@ -1200,16 +1283,19 @@
       state.viewYear = y;
       updateHeaderForYear(y);
       renderAllMonthView();
+      saveUIState();
     });
 
     document.getElementById('month-selector').addEventListener('change', function () {
       state.viewMonth = parseInt(this.value, 10);
       renderAllMonthView();
+      saveUIState();
     });
 
     document.getElementById('chk-highlight-hd').addEventListener('change', function () {
       state.highlightHD = this.checked;
       renderMonthGrid();
+      saveUIState();
     });
 
     document.getElementById('btn-goto-today').addEventListener('click', function () {
@@ -1362,11 +1448,26 @@
   populateYearSelectors();
   updateNotesBadge();
   updateHeaderForYear(state.viewYear);
+  var chkHD = document.getElementById('chk-highlight-hd');
+  if (chkHD) chkHD.checked = !!state.highlightHD;
   bindEvents();
-  renderAllMonthView();
+  switchView(state.view, true);
+  if (pendingRestoreScrollY > 0) {
+    setTimeout(function () {
+      window.scrollTo(0, pendingRestoreScrollY);
+    }, 60);
+  }
   runSolarToLunar();
   runLunarToSolar();
   updateLiveClock();
   setInterval(updateLiveClock, 1000);
   initPWA();
+
+  var scrollSaveTimer = null;
+  window.addEventListener('scroll', function () {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(saveUIState, 200);
+  }, { passive: true });
+  window.addEventListener('beforeunload', saveUIState);
+  window.addEventListener('pagehide', saveUIState);
 })();
