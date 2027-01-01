@@ -2188,10 +2188,29 @@ button, a, select, input, textarea {
   border-bottom: 1px dashed var(--paper-border);
 }
 
-/* Tối ưu trải nghiệm màn hình điện thoại — 100% vừa khít chiều ngang, không cần kéo ngang */
+/* ==================== TỐI ƯU ĐA KÍCH CỠ ĐIỆN THOẠI (320px → 768px) ==================== */
 @media (max-width: 768px) {
-  html, body {
-    max-width: 100vw;
+  html {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  .bg-drum-pattern {
+    background-size: 320px 320px;
+    background-position: center 80px;
+  }
+
+  .site-header {
+    width: 100%;
+    max-width: 100%;
     overflow-x: hidden;
   }
 
@@ -2201,21 +2220,33 @@ button, a, select, input, textarea {
 
   .mobile-bottom-nav {
     display: grid;
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mnav-item {
+    min-width: 0;
   }
 
   .site-footer {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    padding: 14px 12px calc(86px + env(safe-area-inset-bottom));
+    font-size: 0.74rem;
+  }
+
+  .footer-wish {
+    font-size: 0.84rem;
   }
 
   .main-container {
     width: 100%;
-    max-width: 100vw;
-    padding: 8px 8px 18px;
+    max-width: 100%;
+    padding: 6px 6px 14px;
     overflow-x: hidden;
   }
 
   .header-inner {
-    padding: 8px 10px 6px;
+    padding: 8px 8px 6px;
     gap: 6px;
   }
 
@@ -2227,11 +2258,12 @@ button, a, select, input, textarea {
     gap: 8px;
     width: 100%;
     min-width: 0;
+    padding-left: 0;
   }
 
   .brand-emblem {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
   }
 
   .brand-text {
@@ -2240,8 +2272,8 @@ button, a, select, input, textarea {
   }
 
   .brand-subtitle {
-    font-size: 0.6rem;
-    letter-spacing: 0.04em;
+    font-size: 0.58rem;
+    letter-spacing: 0.03em;
     line-height: 1.25;
     white-space: nowrap;
     overflow: hidden;
@@ -2249,27 +2281,29 @@ button, a, select, input, textarea {
   }
 
   .brand-title {
-    font-size: 1.15rem;
+    font-size: 1.08rem;
     letter-spacing: 0.03em;
+    line-height: 1.2;
   }
 
   .header-meta {
     width: 100%;
+    padding-right: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 6px;
+    gap: 5px;
   }
 
   .live-clock-badge,
   .countdown-badge {
     min-width: 0;
     text-align: left;
-    padding: 5px 8px;
-    border-radius: 9px;
+    padding: 5px 7px;
+    border-radius: 8px;
   }
 
   .countdown-label {
-    font-size: 0.58rem;
+    font-size: 0.56rem;
     line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
@@ -2277,7 +2311,7 @@ button, a, select, input, textarea {
   }
 
   .countdown-value {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     margin-top: 1px;
     white-space: nowrap;
     overflow: hidden;
@@ -2285,7 +2319,7 @@ button, a, select, input, textarea {
   }
 
   .live-hour-chi {
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2293,21 +2327,22 @@ button, a, select, input, textarea {
 
   .main-nav {
     padding: 0 8px 8px;
-    gap: 6px;
+    gap: 5px;
   }
 
-  /* Thanh nút hành động xếp gọn vừa khít màn hình, không tràn ngang */
+  /* Thanh điều khiển năm + nút nhanh: lưới 2 hàng gọn gàng trên mọi màn hình điện thoại */
   .nav-actions {
     width: 100%;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 5px;
-    overflow-x: visible;
-    padding-bottom: 0;
+    overflow: visible;
+    padding: 0;
   }
 
   .year-switcher-inline {
-    flex: 1 1 auto;
+    grid-column: 1 / -1;
+    width: 100%;
     min-width: 0;
     display: flex;
     align-items: center;
@@ -2315,29 +2350,37 @@ button, a, select, input, textarea {
   }
 
   .select-year-nav {
-    flex: 1;
+    flex: 1 1 auto;
+    width: 0;
     min-width: 0;
     text-align: center;
     padding: 4px 2px;
-    font-size: 14px !important;
+    font-size: 16px !important;
   }
 
   .btn-year-step {
-    min-width: 32px;
-    min-height: 34px;
-    padding: 4px 6px;
+    flex: 0 0 38px;
+    min-width: 38px;
+    min-height: 36px;
+    padding: 4px;
   }
 
   .btn-quick {
-    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
     min-height: 34px;
-    padding: 5px 8px;
+    padding: 5px 6px;
     font-size: 0.74rem;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     text-align: center;
   }
 
-  /* Ẩn nút In Lịch trên điện thoại cho đỡ chật */
+  #btn-install-pwa:not([hidden]) {
+    grid-column: 1 / -1;
+  }
+
   #btn-print {
     display: none;
   }
@@ -2346,7 +2389,9 @@ button, a, select, input, textarea {
   .month-layout {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
   }
 
   .block-column,
@@ -2357,101 +2402,159 @@ button, a, select, input, textarea {
   .calendar-block {
     order: 1;
     touch-action: pan-y;
-    border-radius: 14px;
+    border-radius: 12px;
+    width: 100%;
+    min-width: 0;
   }
 
   .month-grid-card {
     order: 2;
+    width: 100%;
+    min-width: 0;
   }
 
   .almanac-detail-card {
     order: 3;
+    width: 100%;
+    min-width: 0;
   }
 
   .notes-card {
     order: 4;
+    width: 100%;
+    min-width: 0;
   }
 
-  /* Gọn đẹp Tờ Lịch Block trên mobile */
+  /* Tờ Lịch Block siêu gọn, vừa đẹp trong 1 màn hình điện thoại đầu tiên */
   .block-clamp {
-    padding: 5px 14px;
+    padding: 4px 12px;
   }
 
   .clamp-ring {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
   }
 
   .clamp-title {
-    font-size: 0.66rem;
-    letter-spacing: 0.12em;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
   }
 
   .block-header {
-    padding: 10px 12px;
-  }
-
-  .block-nav-btn {
-    width: 42px;
-    height: 42px;
-    font-size: 1.6rem;
-    flex-shrink: 0;
-  }
-
-  .block-solar-month {
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-  }
-
-  .block-weekday {
-    font-size: 1.18rem;
-  }
-
-  .block-swipe-hint {
-    display: block;
-  }
-
-  .block-body {
-    padding: 10px 14px 12px;
-  }
-
-  .block-solar-day {
-    font-size: 4.35rem;
-    margin: 2px 0 6px;
-  }
-
-  .block-quote {
-    margin-top: 6px;
-    padding-top: 8px;
-  }
-
-  .block-quote p {
-    font-size: 0.84rem;
-    line-height: 1.42;
-  }
-
-  .block-lunar-strip {
-    grid-template-columns: 1fr 1px 1.2fr;
-    gap: 10px;
-    padding: 10px 12px;
-  }
-
-  .lunar-day-big {
-    font-size: 1.95rem;
-  }
-
-  .canchi-row {
-    font-size: 0.78rem;
-  }
-
-  .block-status-row {
     padding: 8px 10px;
     gap: 6px;
   }
 
-  .status-pill {
+  .block-nav-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+  }
+
+  .block-header-center {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .block-solar-month {
     font-size: 0.72rem;
-    padding: 4px 9px;
+    letter-spacing: 0.06em;
+  }
+
+  .block-weekday {
+    font-size: 1.05rem;
+    margin-top: 1px;
+  }
+
+  .block-swipe-hint {
+    display: block;
+    font-size: 0.62rem;
+    padding: 3px 8px;
+  }
+
+  .block-body {
+    padding: 8px 10px 10px;
+  }
+
+  .hoa-mai-deco {
+    font-size: 1rem;
+    top: 8px;
+  }
+  .hoa-mai-deco--left { left: 10px; }
+  .hoa-mai-deco--right { right: 10px; }
+
+  .block-solar-day {
+    font-size: clamp(3.2rem, 16vw, 4.4rem);
+    margin: 2px 0 4px;
+  }
+
+  .block-holiday-banner {
+    max-width: 100%;
+    font-size: 0.76rem;
+    padding: 4px 8px;
+    margin-bottom: 6px;
+    word-break: break-word;
+  }
+
+  .block-quote {
+    margin-top: 4px;
+    padding: 6px 6px 0;
+  }
+
+  .block-quote p {
+    font-size: 0.78rem;
+    line-height: 1.38;
+  }
+
+  .block-quote footer {
+    font-size: 0.68rem;
+    margin-top: 3px;
+  }
+
+  .block-lunar-strip {
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.2fr);
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .lunar-label {
+    font-size: 0.6rem;
+  }
+
+  .lunar-day-big {
+    font-size: 1.75rem;
+  }
+
+  .lunar-sub {
+    font-size: 0.7rem;
+  }
+
+  .lunar-year-tag {
+    font-size: 0.64rem;
+    padding: 2px 6px;
+  }
+
+  .canchi-row {
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+
+  .canchi-row strong {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .block-status-row {
+    padding: 6px 8px;
+    gap: 5px;
+    justify-content: center;
+  }
+
+  .status-pill {
+    font-size: 0.68rem;
+    padding: 3px 8px;
+    max-width: 100%;
   }
 
   /* Tránh iOS Safari tự zoom khi chạm vào ô nhập liệu */
@@ -2473,7 +2576,7 @@ button, a, select, input, textarea {
     display: inline;
   }
 
-  /* Lưới lịch tháng vừa khít tuyệt đối 100% chiều ngang màn hình */
+  /* Lưới lịch tháng vừa khít tuyệt đối 100% chiều ngang mọi máy (320px → 768px) */
   .days-grid {
     grid-template-columns: repeat(7, minmax(0, 1fr));
     width: 100%;
@@ -2485,37 +2588,44 @@ button, a, select, input, textarea {
   }
 
   .weekday-header > div {
-    padding: 7px 1px;
-    font-size: 0.7rem;
+    padding: 6px 1px;
+    font-size: 0.68rem;
+    min-width: 0;
   }
 
   .day-cell {
     min-width: 0;
-    min-height: 54px;
-    padding: 3px 2px;
+    min-height: 48px;
+    padding: 3px 2px 2px;
     overflow: hidden;
   }
 
   .cell-top {
     gap: 1px;
+    align-items: center;
   }
 
   .cell-solar {
-    font-size: 0.92rem;
+    font-size: clamp(0.82rem, 3.8vw, 0.98rem);
+    line-height: 1.05;
+  }
+
+  .cell-indicators {
+    gap: 2px;
   }
 
   .cell-lunar {
-    font-size: 0.62rem;
+    font-size: clamp(0.56rem, 2.6vw, 0.66rem);
     white-space: nowrap;
   }
 
   .cell-dot {
-    width: 5px;
-    height: 5px;
+    width: 4.5px;
+    height: 4.5px;
   }
 
   .cell-middle {
-    min-height: 12px;
+    min-height: 10px;
     margin-top: 1px;
     gap: 1px;
     max-width: 100%;
@@ -2523,7 +2633,8 @@ button, a, select, input, textarea {
 
   .cell-tag,
   .cell-note-preview {
-    font-size: 0.52rem;
+    font-size: 0.48rem;
+    line-height: 1.15;
     padding: 1px 2px;
     max-width: 100%;
     white-space: nowrap;
@@ -2532,40 +2643,41 @@ button, a, select, input, textarea {
   }
 
   .cell-bottom {
-    margin-top: 2px;
+    margin-top: 1px;
     gap: 1px;
   }
 
-  .cell-today-pill {
+  .cell-today-pill,
+  .cell-canchi {
     display: none;
   }
 
   .grid-legend {
-    padding: 7px 8px;
-    gap: 6px 10px;
-    font-size: 0.66rem;
+    padding: 6px 8px;
+    gap: 5px 9px;
+    font-size: 0.62rem;
   }
 
-  /* Thanh chọn nhanh 12 tháng: 6 cột x 2 hàng, nhìn thấy hết không cần kéo */
+  /* Thanh chọn nhanh 12 tháng: 6 cột x 2 hàng, nhìn thấy trọn 12 tháng */
   .quick-months-bar {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 4px;
-    padding: 6px;
+    gap: 3px;
+    padding: 5px;
     overflow-x: visible;
   }
 
   .qm-btn {
     min-width: 0;
-    min-height: 30px;
-    padding: 4px 2px;
-    font-size: 0.7rem;
+    min-height: 28px;
+    padding: 3px 1px;
+    font-size: 0.66rem;
     white-space: nowrap;
     text-align: center;
   }
 
   .month-toolbar {
-    padding: 8px 10px;
+    padding: 8px;
     gap: 6px;
   }
 
@@ -2576,9 +2688,9 @@ button, a, select, input, textarea {
   }
 
   .icon-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 1.35rem;
+    width: 34px;
+    height: 34px;
+    font-size: 1.3rem;
     flex-shrink: 0;
   }
 
@@ -2589,11 +2701,11 @@ button, a, select, input, textarea {
   }
 
   .month-title-wrap h2 {
-    font-size: 1.08rem;
+    font-size: 1.02rem;
   }
 
   .month-title-wrap p {
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2603,7 +2715,7 @@ button, a, select, input, textarea {
     width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-    gap: 6px;
+    gap: 5px;
   }
 
   .month-filter-group .toggle-chip {
@@ -2611,7 +2723,7 @@ button, a, select, input, textarea {
     justify-content: center;
     min-height: 32px;
     padding: 4px 8px;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
   }
 
   .select-traditional {
@@ -2619,47 +2731,55 @@ button, a, select, input, textarea {
     min-width: 0;
     min-height: 34px;
     padding: 4px 6px;
-    font-size: 14px !important;
+    font-size: 16px !important;
   }
 
   /* Chi tiết vạn niên & giờ hoàng đạo */
   .panel-card-header {
-    padding: 10px 12px;
+    padding: 8px 10px;
+    gap: 6px;
   }
 
   .panel-card-header h3 {
-    font-size: 0.96rem;
+    font-size: 0.9rem;
+    line-height: 1.3;
   }
 
   .napam-badge {
-    font-size: 0.72rem;
-    padding: 3px 9px;
+    font-size: 0.66rem;
+    padding: 2px 8px;
   }
 
   .almanac-grid {
-    padding: 10px 12px;
-    gap: 10px;
+    padding: 8px 10px;
+    gap: 8px;
   }
 
   .almanac-box {
-    padding: 10px 12px;
+    padding: 8px 10px;
+  }
+
+  .box-title {
+    font-size: 0.7rem;
+    margin-bottom: 6px;
   }
 
   .hd-hours-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+    gap: 5px;
   }
 
   .hd-hour-chip {
-    padding: 7px 4px;
+    padding: 6px 3px;
+    min-width: 0;
   }
 
   .hd-hour-chip strong {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
   }
 
   .hd-hour-chip span {
-    font-size: 0.66rem;
+    font-size: 0.6rem;
   }
 
   .kv-list > div {
@@ -2670,102 +2790,190 @@ button, a, select, input, textarea {
 
   .kv-list strong {
     text-align: left;
+    word-break: break-word;
   }
 
   /* Ghi chú & Sổ ghi chú trên mobile */
   .note-form {
-    padding: 10px 12px;
+    padding: 8px 10px;
   }
 
   .notes-list {
-    padding: 0 12px 12px;
+    padding: 0 10px 10px;
   }
 
   .note-meta-row {
-    grid-template-columns: 1fr 1fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .note-time-input,
+  .note-cat-select {
+    width: 100%;
+    min-width: 0;
   }
 
   .btn-submit,
   .btn-cancel-edit,
   .btn-backup {
-    min-height: 40px;
+    min-height: 38px;
+    font-size: 0.78rem;
   }
 
   .notes-hub-backup {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
   }
 
   .notes-hub-toolbar {
-    padding: 10px 12px;
+    padding: 8px 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
   }
 
   .notes-search-input {
-    min-width: 100%;
-    min-height: 40px;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+  }
+
+  #notes-hub-summary {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 
   .notes-hub-list {
-    padding: 10px 12px;
+    padding: 8px 10px;
+    gap: 10px;
   }
 
   .notes-hub-group-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
+    padding: 8px 10px;
+  }
+
+  .notes-hub-items {
+    padding: 8px 10px;
   }
 
   /* Toàn cảnh 12 tháng trên mobile */
   .year-banner {
-    padding: 12px 14px;
-    margin-bottom: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    gap: 8px;
   }
 
   .year-banner h2 {
-    font-size: 1.12rem;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .year-banner p {
+    font-size: 0.76rem;
   }
 
   .year-banner-actions {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .btn-print-year {
-    grid-column: 1 / -1;
-    min-height: 40px;
-  }
-
-  .btn-year-banner {
-    min-height: 40px;
-  }
-
-  .mini-day {
-    padding: 6px 1px;
-    min-height: 36px;
-  }
-
-  /* Công cụ đổi ngày & bảng Lễ Tết / Tiết Khí */
-  .converter-grid {
-    padding: 12px;
-    gap: 12px;
-  }
-
-  .conv-box {
-    padding: 12px;
-  }
-
-  .conv-inputs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 6px;
   }
 
-  .conv-inputs input {
-    min-height: 40px;
-    padding: 6px 8px;
+  .btn-print-year {
+    display: none;
   }
 
-  /* Bảng Lễ Tết & Tiết Khí vừa khít 100% chiều ngang, không cần kéo ngang */
+  .btn-year-banner {
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 0.76rem;
+  }
+
+  .year-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .mini-days,
+  .mini-weekdays {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .mini-days {
+    padding: 4px;
+    gap: 1px;
+  }
+
+  .mini-day {
+    min-width: 0;
+    padding: 5px 1px;
+    min-height: 34px;
+  }
+
+  .mini-day .ms {
+    font-size: 0.78rem;
+  }
+
+  .mini-day .ml {
+    font-size: 0.56rem;
+  }
+
+  /* Công cụ đổi ngày & bảng Lễ Tết / Tiết Khí */
+  .tools-layout {
+    gap: 10px;
+  }
+
+  .converter-grid {
+    padding: 8px 10px;
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .conv-box {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .conv-box h4 {
+    font-size: 0.94rem;
+  }
+
+  .conv-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .conv-inputs label {
+    min-width: 0;
+    font-size: 0.72rem;
+  }
+
+  .conv-inputs input {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 5px 6px;
+  }
+
+  .conv-result {
+    font-size: 0.78rem;
+    padding: 8px 10px;
+    word-break: break-word;
+  }
+
+  .tables-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
   .scroll-table-wrap {
     max-height: none;
     overflow-x: visible;
@@ -2774,7 +2982,7 @@ button, a, select, input, textarea {
   .data-table {
     width: 100%;
     table-layout: fixed;
-    font-size: 0.74rem;
+    font-size: 0.7rem;
   }
 
   .data-table thead th:nth-child(1),
@@ -2794,16 +3002,16 @@ button, a, select, input, textarea {
 
   .data-table thead th,
   .data-table tbody td {
-    padding: 7px 6px;
+    padding: 6px 5px;
     word-break: break-word;
     overflow-wrap: anywhere;
   }
 
   .tbl-sub {
-    font-size: 0.68rem;
+    font-size: 0.64rem;
   }
 
-  /* Ép các card con và bảng chi tiết không bao giờ tràn chiều ngang */
+  /* Chặn mọi phần tử con phá vỡ khung */
   .panel-card,
   .calendar-block,
   .almanac-box,
@@ -2814,67 +3022,42 @@ button, a, select, input, textarea {
     max-width: 100%;
     min-width: 0;
   }
-
-  .block-header-center {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .block-status-row {
-    justify-content: center;
-  }
-
-  .block-holiday-banner {
-    max-width: 100%;
-    word-break: break-word;
-  }
-
-  .block-lunar-strip {
-    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.2fr);
-  }
-
-  .canchi-row {
-    gap: 6px;
-  }
-
-  .canchi-row strong {
-    text-align: right;
-  }
-
-  .mini-days,
-  .mini-weekdays {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-  }
-
-  .mini-day {
-    min-width: 0;
-  }
-
-  .notes-hub-backup,
-  .year-banner-actions,
-  .note-meta-row,
-  .conv-inputs {
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  }
-
-  .conv-inputs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .conv-inputs input {
-    width: 100%;
-    min-width: 0;
-  }
 }
 
-@media (max-width: 400px) {
+/* Màn hình siêu nhỏ (iPhone SE, Android 320px–375px) */
+@media (max-width: 375px) {
   .brand-title {
-    font-size: 1.15rem;
+    font-size: 0.98rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.54rem;
   }
 
   .block-solar-day {
-    font-size: 3.8rem;
+    font-size: 3rem;
+  }
+
+  .lunar-day-big {
+    font-size: 1.55rem;
+  }
+
+  .day-cell {
+    min-height: 44px;
+    padding: 2px 1px;
+  }
+
+  .cell-solar {
+    font-size: 0.8rem;
+  }
+
+  .cell-lunar {
+    font-size: 0.54rem;
+  }
+
+  .qm-btn {
+    font-size: 0.62rem;
+    min-height: 26px;
   }
 
   .hd-hours-list {
@@ -2882,7 +3065,11 @@ button, a, select, input, textarea {
   }
 
   .mnav-label {
-    font-size: 0.63rem;
+    font-size: 0.6rem;
+  }
+
+  .mnav-icon {
+    font-size: 1.05rem;
   }
 }
 
