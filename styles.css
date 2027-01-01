@@ -3240,3 +3240,472 @@ button, a, select, input, textarea {
     display: none !important;
   }
 }
+
+/* ==================== CÁC TÍNH NĂNG MỞ RỘNG (NHÓM 1 + 2 + 3) ==================== */
+.block-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.extra-subpanel {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--paper-border);
+  background: #fffcf5;
+}
+
+.extra-subpanel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.extra-subpanel-header h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  color: var(--red-deep);
+  font-size: 1rem;
+}
+
+.extra-subpanel-desc {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.gio-form,
+.gift-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.gio-form input[type="text"],
+.gift-form input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--paper-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.gio-inputs,
+.gift-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.gio-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.gio-inputs input,
+.gift-row input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--paper-border);
+  border-radius: 8px;
+  padding: 8px 9px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.gio-list,
+.gift-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gio-item,
+.gift-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #fff8e9;
+  border: 1px solid var(--paper-border);
+  border-left: 3px solid var(--red-primary);
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+
+.gio-item-main,
+.gift-item-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.gio-item-main strong,
+.gift-item-main strong {
+  display: block;
+  color: var(--red-deep);
+}
+
+.gio-item-sub,
+.gift-item-sub {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.gio-countdown {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--red-primary);
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+
+.gift-item.is-nhan {
+  border-left-color: var(--jade);
+  background: #f0faf6;
+}
+
+.gift-amount {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.gift-item.is-di .gift-amount { color: #b91c1c; }
+.gift-item.is-nhan .gift-amount { color: var(--jade); }
+
+.gift-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.gift-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fdf2d4;
+  color: var(--red-deep);
+  border: 1px solid var(--gold-main);
+}
+
+.gift-pill--in {
+  background: var(--jade-bg);
+  color: var(--jade);
+  border-color: rgba(30, 111, 92, 0.3);
+}
+
+.tools-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tools-span-2 {
+  grid-column: 1 / -1;
+}
+
+.extra-card-body {
+  padding: 14px 16px;
+}
+
+.goodday-form,
+.diff-form,
+.loban-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 10px;
+}
+
+.goodday-form label,
+.diff-form label,
+.loban-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.goodday-form input,
+.diff-form input,
+.loban-form input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--paper-border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.good-days-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--paper-border);
+  border-left: 4px solid var(--jade);
+  border-radius: 8px;
+  background: #f3fbf7;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.gd-row:hover {
+  background: #e5f6ed;
+}
+
+.gd-score {
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--jade);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.loban-result {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--paper-border);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.loban-result.is-good {
+  background: #eefaf4;
+  border-left: 5px solid var(--jade);
+  color: #164e3e;
+}
+
+.loban-result.is-bad {
+  background: #fff2f2;
+  border-left: 5px solid #b91c1c;
+  color: #7f1d1d;
+}
+
+.vk-font-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.vk-select-row select {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.vk-occasion {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.vk-content {
+  margin: 0;
+  padding: 16px;
+  background: #fffdf7;
+  border: 1px solid var(--paper-border);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink);
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .tools-extra-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .extra-subpanel,
+  .extra-card-body {
+    padding: 10px;
+  }
+
+  .gio-inputs,
+  .gift-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gio-inputs .btn-submit,
+  .gift-row .btn-submit {
+    grid-column: 1 / -1;
+  }
+
+  .goodday-form,
+  .diff-form,
+  .loban-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gio-item,
+  .gift-item {
+    flex-wrap: wrap;
+  }
+
+  .block-quick-notes-header {
+    flex-wrap: wrap;
+  }
+
+  .vk-content {
+    padding: 12px;
+    max-height: 55vh;
+  }
+}
+
+/* ==================== CHẾ ĐỘ ĐÊM / DỊU MẮT (DARK MODE) ==================== */
+body.is-dark {
+  --paper-bg: #171412;
+  --paper-card: #211c19;
+  --paper-warm: #2a221d;
+  --paper-border: #4a3a2f;
+  --ink: #f3e9db;
+  --ink-muted: #c2b29f;
+  --jade: #4ade80;
+  --jade-bg: #173026;
+  --slate: #cbd5e1;
+  --slate-bg: #272e3a;
+  background: linear-gradient(180deg, #14100e 0%, #1a1512 55%, #120f0d 100%);
+  color: var(--ink);
+}
+
+body.is-dark .bg-drum-pattern {
+  opacity: 0.06;
+}
+
+body.is-dark .panel-card-header,
+body.is-dark .month-toolbar,
+body.is-dark .grid-legend,
+body.is-dark .notes-hub-toolbar,
+body.is-dark .notes-hub-group-header,
+body.is-dark .extra-subpanel,
+body.is-dark .block-quick-notes,
+body.is-dark .block-status-row,
+body.is-dark .block-swipe-hint {
+  background: #28201b;
+  color: var(--ink);
+}
+
+body.is-dark .panel-card-header h3,
+body.is-dark .month-title-wrap h2,
+body.is-dark .extra-subpanel-header h4,
+body.is-dark .box-value-row strong,
+body.is-dark .canchi-row strong,
+body.is-dark .lunar-day-big,
+body.is-dark .kv-list strong,
+body.is-dark .conv-box h4,
+body.is-dark .gio-item-main strong,
+body.is-dark .gift-item-main strong {
+  color: #f3d37a;
+}
+
+body.is-dark .day-cell,
+body.is-dark .almanac-box,
+body.is-dark .conv-box,
+body.is-dark .notes-hub-group,
+body.is-dark .vk-content,
+body.is-dark .block-quick-note-item,
+body.is-dark input,
+body.is-dark textarea,
+body.is-dark select {
+  background: #1c1815;
+  color: var(--ink);
+  border-color: var(--paper-border);
+}
+
+body.is-dark .day-cell.is-other-month {
+  background: #151210;
+}
+
+body.is-dark .day-cell.is-selected {
+  background: #3a2d15;
+}
+
+body.is-dark .day-cell.is-today {
+  background: #2f2514;
+}
+
+body.is-dark .day-cell.is-holiday {
+  background: #2f1b19;
+}
+
+body.is-dark .block-body {
+  background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.14), transparent 65%), #211c19;
+}
+
+body.is-dark .block-solar-day {
+  color: #f3d37a;
+}
+
+body.is-dark .block-quote p,
+body.is-dark .box-desc {
+  color: #e6dac8;
+}
+
+body.is-dark .quick-months-bar,
+body.is-dark .mini-weekdays > div {
+  background: #231c18;
+}
+
+body.is-dark .conv-result,
+body.is-dark .gio-item,
+body.is-dark .gift-item,
+body.is-dark .note-item,
+body.is-dark .gd-row {
+  background: #28211b;
+  color: var(--ink);
+}
+
+body.is-dark .loban-result.is-good {
+  background: #162c22;
+  color: #bbf7d0;
+}
+
+body.is-dark .loban-result.is-bad {
+  background: #331919;
+  color: #fecaca;
+}
+
+body.is-dark .site-footer {
+  background: #191411;
+}

@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <!-- Nền họa tiết Trống Đồng Đông Sơn tinh tế -->
@@ -108,6 +108,7 @@
         <button type="button" class="btn-quick" id="btn-goto-today" title="Quay về đúng ngày hiện tại">📍 Hôm nay</button>
         <button type="button" class="btn-quick btn-quick--gold" id="btn-goto-tet" title="Nhảy đến Mùng 1 Tết của năm đang chọn">🌸 Mùng 1 Tết</button>
         <button type="button" class="btn-quick btn-quick--install" id="btn-install-pwa" title="Cài đặt Lịch Vạn Niên lên màn hình chính" hidden>📲 Cài App</button>
+        <button type="button" class="btn-quick" id="btn-dark-mode" title="Bật/tắt chế độ nền tối dịu mắt">🌙 Tối</button>
         <button type="button" class="btn-quick" id="btn-print" title="In lịch hoặc xuất PDF">🖨️ In Lịch</button>
       </div>
     </nav>
@@ -187,7 +188,10 @@
             <div class="block-quick-notes" id="block-quick-notes">
               <div class="block-quick-notes-header">
                 <span class="block-quick-notes-title" id="block-quick-notes-title">📝 Ghi chú ngày này</span>
-                <button type="button" class="block-quick-notes-add" id="btn-block-add-note">+ Thêm ghi chú</button>
+                <div class="block-quick-actions">
+                  <button type="button" class="block-quick-notes-add" id="btn-share-day" title="Sao chép / chia sẻ thông tin ngày">📤 Chia sẻ</button>
+                  <button type="button" class="block-quick-notes-add" id="btn-block-add-note">+ Thêm ghi chú</button>
+                </div>
               </div>
               <ul class="block-quick-notes-list" id="block-quick-notes-list"></ul>
             </div>
@@ -370,10 +374,51 @@
         <div class="panel-card-header">
           <h3 id="notes-hub-title">📒 Sổ Ghi Chú Cá Nhân (2026–2050)</h3>
           <div class="notes-hub-backup">
+            <button type="button" class="btn-backup" id="btn-export-ics">📅 Xuất Lịch (.ics)</button>
             <button type="button" class="btn-backup" id="btn-export-notes">📤 Xuất sao lưu (.json)</button>
             <button type="button" class="btn-backup" id="btn-import-notes">📥 Nhập sao lưu (.json)</button>
             <input type="file" id="input-import-notes" accept=".json,application/json" hidden>
           </div>
+        </div>
+
+        <!-- Nhắc Ngày Giỗ / Sự Kiện Lặp Lại Theo Âm Lịch Hàng Năm -->
+        <div class="extra-subpanel">
+          <div class="extra-subpanel-header">
+            <h4>🕯️ Nhắc Ngày Giỗ &amp; Sự Kiện Âm Lịch Hàng Năm</h4>
+            <button type="button" class="btn-backup" id="btn-export-gio-ics">📅 Xuất Giỗ (.ics)</button>
+          </div>
+          <p class="extra-subpanel-desc">Nhập 1 lần theo ngày Âm lịch — app tự động tính ngày Dương &amp; đếm ngược cho các năm 2026–2050.</p>
+          <form id="form-gio" class="gio-form">
+            <input type="text" id="gio-name" placeholder="Tên (VD: Giỗ ông nội, Ngày cưới ÂL...)" maxlength="80" required>
+            <div class="gio-inputs">
+              <label>Ngày ÂL <input type="number" inputmode="numeric" id="gio-day" min="1" max="30" value="15" required></label>
+              <label>Tháng ÂL <input type="number" inputmode="numeric" id="gio-month" min="1" max="12" value="7" required></label>
+              <button type="submit" class="btn-submit">+ Thêm lịch Âm</button>
+            </div>
+          </form>
+          <ul class="gio-list" id="gio-list"></ul>
+        </div>
+
+        <!-- Sổ Tiền Mừng / Thu Chi Đám Tiệc -->
+        <div class="extra-subpanel">
+          <div class="extra-subpanel-header">
+            <h4>💌 Sổ Tiền Mừng (Thu / Chi Đám Tiệc)</h4>
+            <span class="badge-count" id="gift-summary">0 mục</span>
+          </div>
+          <form id="form-gift" class="gift-form">
+            <input type="text" id="gift-person" placeholder="Họ tên / Gia đình" maxlength="80" required>
+            <input type="text" id="gift-event" placeholder="Dịp (Cưới, Tân gia, Đầy tháng...)" maxlength="80" required>
+            <div class="gift-row">
+              <select id="gift-type" class="select-traditional" aria-label="Loại thu chi">
+                <option value="di">Mình đi mừng</option>
+                <option value="nhan">Người ta mừng mình</option>
+              </select>
+              <input type="number" inputmode="numeric" id="gift-amount" placeholder="Số tiền (VNĐ)" min="0" step="1000" required>
+              <button type="submit" class="btn-submit">💾 Ghi</button>
+            </div>
+          </form>
+          <div class="gift-totals" id="gift-totals"></div>
+          <ul class="gift-list" id="gift-list"></ul>
         </div>
 
         <div class="notes-hub-toolbar">
@@ -428,6 +473,122 @@
               <button type="submit" class="btn-submit">Đổi sang Dương lịch</button>
               <div class="conv-result" id="l2s-result"></div>
             </form>
+          </div>
+        </div>
+
+        <!-- Công cụ nâng cao: Lọc ngày tốt theo tuổi, Đếm ngày, Xông nhà & 49-100 ngày, Thước Lỗ Ban, Văn Khấn -->
+        <div class="tools-extra-grid">
+          <!-- Lọc ngày tốt theo việc & tuổi -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>⭐ Chọn Ngày Tốt Theo Việc &amp; Tuổi Gia Chủ</h3>
+            </div>
+            <div class="extra-card-body">
+              <form id="form-good-days" class="goodday-form">
+                <label>Năm sinh gia chủ <input type="number" inputmode="numeric" id="gd-birth-year" min="1920" max="2026" value="1990" required></label>
+                <label>Mục đích
+                  <select id="gd-purpose" class="select-traditional">
+                    <option value="general">Mọi việc / Xuất hành</option>
+                    <option value="wedding">Cưới hỏi</option>
+                    <option value="opening">Khai trương / Ký HĐ</option>
+                    <option value="ground">Động thổ / Nhập trạch</option>
+                    <option value="car">Mua xe / Tài sản lớn</option>
+                  </select>
+                </label>
+                <label>Tháng xem
+                  <select id="gd-month" class="select-traditional">
+                    <option value="1">Tháng 1</option><option value="2">Tháng 2</option><option value="3">Tháng 3</option>
+                    <option value="4">Tháng 4</option><option value="5">Tháng 5</option><option value="6">Tháng 6</option>
+                    <option value="7">Tháng 7</option><option value="8">Tháng 8</option><option value="9">Tháng 9</option>
+                    <option value="10">Tháng 10</option><option value="11">Tháng 11</option><option value="12">Tháng 12</option>
+                  </select>
+                </label>
+                <button type="submit" class="btn-submit">Tìm ngày đẹp</button>
+              </form>
+              <div id="good-days-result" class="good-days-result"></div>
+            </div>
+          </div>
+
+          <!-- Đếm số ngày giữa 2 mốc -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>📆 Đếm Số Ngày Giữa 2 Mốc</h3>
+            </div>
+            <div class="extra-card-body">
+              <form id="form-date-diff" class="diff-form">
+                <label>Từ ngày <input type="date" id="diff-start" required></label>
+                <label>Đến ngày <input type="date" id="diff-end" required></label>
+                <button type="submit" class="btn-submit">Tính khoảng cách</button>
+              </form>
+              <div id="date-diff-result" class="conv-result">Chọn 2 mốc ngày để tính số ngày, tuần và tháng.</div>
+            </div>
+          </div>
+
+          <!-- Tuổi xông nhà & Tính 49 - 100 ngày -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>🏠 Gợi Ý Tuổi Xông Nhà Đầu Năm</h3>
+            </div>
+            <div class="extra-card-body">
+              <form id="form-xong-nha" class="diff-form">
+                <label>Năm sinh gia chủ <input type="number" inputmode="numeric" id="xn-birth-year" min="1920" max="2026" value="1990" required></label>
+                <button type="submit" class="btn-submit">Xem tuổi hợp</button>
+              </form>
+              <div id="xong-nha-result" class="conv-result"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>🙏 Tính Ngày Cúng 49 – 100 Ngày &amp; Giỗ</h3>
+            </div>
+            <div class="extra-card-body">
+              <form id="form-memorial" class="diff-form">
+                <label>Ngày mất (Dương lịch) <input type="date" id="mem-date" required></label>
+                <button type="submit" class="btn-submit">Lập lịch cúng</button>
+              </form>
+              <div id="memorial-result" class="conv-result">Nhập ngày mất để tự tính Thất đầu, 49 ngày, 100 ngày, Giỗ đầu và Giỗ hết.</div>
+            </div>
+          </div>
+
+          <!-- Thước Lỗ Ban -->
+          <div class="panel-card tools-span-2">
+            <div class="panel-card-header">
+              <h3>📏 Thước Lỗ Ban (52.2cm • 42.9cm • 38.8cm)</h3>
+            </div>
+            <div class="extra-card-body">
+              <form id="form-loban" class="loban-form">
+                <label>Loại thước
+                  <select id="loban-type" class="select-traditional">
+                    <option value="52.2">52.2cm — Thông thủy (cửa, lối đi)</option>
+                    <option value="42.9">42.9cm — Dương trạch (giường, tủ, bàn, bếp)</option>
+                    <option value="38.8">38.8cm — Âm phần (bàn thờ, đồ thờ, mộ)</option>
+                  </select>
+                </label>
+                <label>Kích thước (cm) <input type="number" inputmode="decimal" id="loban-cm" min="1" max="5000" step="0.1" value="81" required></label>
+                <button type="submit" class="btn-submit">Tra cung</button>
+              </form>
+              <div id="loban-result" class="loban-result"></div>
+            </div>
+          </div>
+
+          <!-- Kho Văn Khấn Cổ Truyền -->
+          <div class="panel-card tools-span-2" id="vankhan-card">
+            <div class="panel-card-header">
+              <h3>📜 Kho Văn Khấn Cổ Truyền Việt Nam</h3>
+              <div class="vk-font-controls">
+                <button type="button" class="btn-backup" id="vk-font-dec" title="Giảm cỡ chữ">A−</button>
+                <button type="button" class="btn-backup" id="vk-font-inc" title="Tăng cỡ chữ">A+</button>
+                <button type="button" class="btn-backup" id="vk-copy" title="Sao chép bài văn khấn">📋 Copy</button>
+              </div>
+            </div>
+            <div class="extra-card-body">
+              <div class="vk-select-row">
+                <select id="vk-selector" class="select-traditional" aria-label="Chọn bài văn khấn"></select>
+              </div>
+              <p class="vk-occasion" id="vk-occasion"></p>
+              <pre class="vk-content" id="vk-content"></pre>
+            </div>
           </div>
         </div>
 
@@ -505,6 +666,8 @@
   <div class="pwa-toast" id="pwa-toast" role="status" aria-live="polite" hidden></div>
 
   <script src="lunar-engine.js"></script>
+  <script src="extra-data.js"></script>
   <script src="app.js"></script>
+  <script src="extras.js"></script>
 </body>
 </html>

@@ -5,14 +5,16 @@
  */
 'use strict';
 
-var CACHE_NAME = 'lich-van-nien-vn-v7';
+var CACHE_NAME = 'lich-van-nien-vn-v8';
 var CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
-  './styles.css?v=7',
+  './styles.css?v=8',
   './lunar-engine.js',
+  './extra-data.js',
   './app.js',
+  './extras.js',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
