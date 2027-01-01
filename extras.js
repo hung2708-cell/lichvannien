@@ -54,8 +54,8 @@
     return n.toLocaleString('vi-VN') + 'đ';
   }
   function notify(msg, title) {
-    if (typeof window.showCalModal === 'function' && title) {
-      window.showCalModal(title, msg);
+    if (typeof window.showCalModal === 'function') {
+      window.showCalModal(title || 'Thông báo', msg);
       return;
     }
     var toast = document.getElementById('pwa-toast');
@@ -64,8 +64,6 @@
       toast.hidden = false;
       clearTimeout(toast._extraTimer);
       toast._extraTimer = setTimeout(function () { toast.hidden = true; }, 3200);
-    } else if (typeof window.showCalModal === 'function') {
-      window.showCalModal('Thông báo', msg);
     }
   }
   function getActiveYear() {
@@ -338,6 +336,7 @@
         document.getElementById('gift-event').value = '';
         document.getElementById('gift-amount').value = '';
         renderGifts();
+        notify('Đã ghi "' + person + '" (' + (type === 'nhan' ? 'Mừng mình +' : 'Mình đi −') + formatMoney(amount) + ').', 'Đã lưu tiền mừng');
       });
     }
     renderGifts();

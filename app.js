@@ -1325,6 +1325,7 @@
       if (!state.notes[k]) state.notes[k] = [];
 
       if (state.editingNoteId) {
+        var isEditing = true;
         var found = state.notes[k].find(function (n) { return n.id === state.editingNoteId; });
         if (found) {
           found.text = text;
@@ -1333,6 +1334,7 @@
         }
         cancelEditNote();
       } else {
+        var isEditing = false;
         state.notes[k].push({
           id: makeNoteId(),
           text: text,
@@ -1348,6 +1350,11 @@
       saveNotes();
       renderNotesForSelected();
       renderMonthGrid();
+      showCalModal(
+        isEditing ? 'Cập nhật ghi chú' : 'Đã lưu ghi chú',
+        (isEditing ? 'Đã cập nhật ghi chú cho ngày ' : 'Đã lưu ghi chú mới vào ngày ') +
+          formatDMY(state.selected.d, state.selected.m, state.selected.y) + '!'
+      );
     });
 
     document.getElementById('note-cancel-edit').addEventListener('click', cancelEditNote);
@@ -1453,7 +1460,7 @@
     window.addEventListener('appinstalled', function () {
       deferredPrompt = null;
       if (installBtn) installBtn.hidden = true;
-      showToast('Đã cài đặt Lịch Vạn Niên lên màn hình chính! 🏮');
+      showCalModal('Cài đặt thành công', 'Đã cài đặt Lịch Vạn Niên lên màn hình chính! 🏮');
     });
 
     if (installBtn) {
@@ -1468,7 +1475,7 @@
             installBtn.hidden = true;
           });
         } else if (isIOS && !isStandalone) {
-          showToast('Trên iPhone/iPad: nhấn nút Chia sẻ (⬆️) ở Safari rồi chọn "Thêm vào Màn hình chính".', 6500);
+          showCalModal('Cài đặt lên iPhone / iPad', 'Nhấn nút Chia sẻ (⬆️) ở Safari rồi chọn "Thêm vào Màn hình chính".');
         }
       });
     }
