@@ -2171,6 +2171,23 @@ button, a, select, input, textarea {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
+/* Helper nhãn thứ rút gọn & gợi ý vuốt trên mobile */
+.wd-short {
+  display: none;
+}
+
+.block-swipe-hint {
+  display: none;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  background: #f8eed9;
+  padding: 4px 10px;
+  border-bottom: 1px dashed var(--paper-border);
+}
+
 /* Tối ưu trải nghiệm màn hình điện thoại */
 @media (max-width: 768px) {
   .nav-tabs {
@@ -2186,55 +2203,69 @@ button, a, select, input, textarea {
   }
 
   .main-container {
-    padding: 12px 10px 20px;
+    padding: 10px 10px 20px;
   }
 
   .header-inner {
-    padding: 12px 14px 8px;
-    gap: 10px;
+    padding: 10px 12px 8px;
+    gap: 8px;
   }
 
   .header-ornament {
     display: none;
   }
 
+  .brand-area {
+    gap: 10px;
+    width: 100%;
+  }
+
   .brand-emblem {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
   }
 
   .brand-subtitle {
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
   }
 
   .brand-title {
-    font-size: 1.38rem;
+    font-size: 1.28rem;
+    letter-spacing: 0.04em;
   }
 
   .header-meta {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 6px;
   }
 
   .live-clock-badge,
   .countdown-badge {
     text-align: left;
-    padding: 7px 10px;
+    padding: 6px 9px;
+    border-radius: 10px;
   }
 
   .countdown-label {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
+    line-height: 1.25;
   }
 
   .countdown-value {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
+    margin-top: 1px;
+  }
+
+  .live-hour-chi {
+    font-size: 0.64rem;
   }
 
   .main-nav {
-    padding: 0 12px 10px;
+    padding: 0 10px 9px;
   }
 
   .nav-actions {
@@ -2257,14 +2288,132 @@ button, a, select, input, textarea {
   }
 
   .btn-quick {
-    min-height: 38px;
+    min-height: 40px;
     padding: 7px 11px;
     font-size: 0.78rem;
+    white-space: nowrap;
   }
 
   .btn-year-step {
-    min-width: 34px;
-    min-height: 36px;
+    min-width: 36px;
+    min-height: 38px;
+  }
+
+  .select-year-nav {
+    padding: 6px 4px;
+    font-size: 0.82rem;
+  }
+
+  /* Ưu tiên hiển thị Tờ Lịch Block -> Lưới Tháng -> Chi tiết -> Ghi chú */
+  .month-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .block-column,
+  .calendar-column {
+    display: contents;
+  }
+
+  .calendar-block {
+    order: 1;
+    touch-action: pan-y;
+    border-radius: 14px;
+  }
+
+  .month-grid-card {
+    order: 2;
+  }
+
+  .almanac-detail-card {
+    order: 3;
+  }
+
+  .notes-card {
+    order: 4;
+  }
+
+  /* Gọn đẹp Tờ Lịch Block trên mobile */
+  .block-clamp {
+    padding: 5px 14px;
+  }
+
+  .clamp-ring {
+    width: 12px;
+    height: 12px;
+  }
+
+  .clamp-title {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+
+  .block-header {
+    padding: 10px 12px;
+  }
+
+  .block-nav-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  .block-solar-month {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+
+  .block-weekday {
+    font-size: 1.18rem;
+  }
+
+  .block-swipe-hint {
+    display: block;
+  }
+
+  .block-body {
+    padding: 10px 14px 12px;
+  }
+
+  .block-solar-day {
+    font-size: 4.35rem;
+    margin: 2px 0 6px;
+  }
+
+  .block-quote {
+    margin-top: 6px;
+    padding-top: 8px;
+  }
+
+  .block-quote p {
+    font-size: 0.84rem;
+    line-height: 1.42;
+  }
+
+  .block-lunar-strip {
+    grid-template-columns: 1fr 1px 1.2fr;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .lunar-day-big {
+    font-size: 1.95rem;
+  }
+
+  .canchi-row {
+    font-size: 0.78rem;
+  }
+
+  .block-status-row {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .status-pill {
+    font-size: 0.72rem;
+    padding: 4px 9px;
   }
 
   /* Tránh iOS Safari tự zoom khi chạm vào ô nhập liệu */
@@ -2277,59 +2426,278 @@ button, a, select, input, textarea {
     font-size: 16px !important;
   }
 
-  .calendar-block {
-    touch-action: pan-y;
+  /* Tên thứ gọn T2..CN */
+  .wd-full {
+    display: none;
+  }
+
+  .wd-short {
+    display: inline;
+  }
+
+  .weekday-header > div {
+    padding: 8px 2px;
+    font-size: 0.74rem;
   }
 
   .day-cell {
-    min-height: 64px;
+    min-height: 58px;
     padding: 4px 3px;
   }
 
   .cell-solar {
-    font-size: 1rem;
+    font-size: 0.98rem;
   }
 
   .cell-lunar {
-    font-size: 0.68rem;
+    font-size: 0.67rem;
+  }
+
+  .cell-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .cell-middle {
+    min-height: 14px;
+    margin-top: 2px;
+    gap: 1px;
   }
 
   .cell-tag,
   .cell-note-preview {
-    font-size: 0.56rem;
-    padding: 1px 3px;
+    font-size: 0.54rem;
+    padding: 1px 2px;
   }
 
   .cell-today-pill {
     display: none;
   }
 
+  .grid-legend {
+    padding: 8px 10px;
+    gap: 8px 12px;
+    font-size: 0.7rem;
+  }
+
+  /* Thanh chọn nhanh 12 tháng dạng trượt ngang 1 dòng gọn gàng */
   .quick-months-bar {
-    grid-template-columns: repeat(6, 1fr);
-    gap: 4px;
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 5px;
     padding: 6px 8px;
   }
 
+  .quick-months-bar::-webkit-scrollbar {
+    display: none;
+  }
+
   .qm-btn {
-    min-height: 34px;
-    font-size: 0.74rem;
+    flex: 0 0 auto;
+    min-width: 48px;
+    min-height: 36px;
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    white-space: nowrap;
   }
 
   .month-toolbar {
     padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .month-nav-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .month-title-wrap {
+    text-align: center;
   }
 
   .month-title-wrap h2 {
-    font-size: 1.2rem;
+    font-size: 1.16rem;
+  }
+
+  .month-title-wrap p {
+    font-size: 0.74rem;
+  }
+
+  .month-filter-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 6px;
+  }
+
+  .month-filter-group .toggle-chip {
+    grid-column: 1 / -1;
+    justify-content: center;
+    min-height: 36px;
+  }
+
+  .select-traditional {
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 8px;
+  }
+
+  /* Chi tiết vạn niên & giờ hoàng đạo */
+  .panel-card-header {
+    padding: 10px 12px;
+  }
+
+  .panel-card-header h3 {
+    font-size: 0.96rem;
+  }
+
+  .napam-badge {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+  }
+
+  .almanac-grid {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .almanac-box {
+    padding: 10px 12px;
+  }
+
+  .hd-hours-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .hd-hour-chip {
+    padding: 7px 4px;
+  }
+
+  .hd-hour-chip strong {
+    font-size: 0.78rem;
+  }
+
+  .hd-hour-chip span {
+    font-size: 0.66rem;
+  }
+
+  .kv-list > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .kv-list strong {
+    text-align: left;
+  }
+
+  /* Ghi chú & Sổ ghi chú trên mobile */
+  .note-form {
+    padding: 10px 12px;
+  }
+
+  .notes-list {
+    padding: 0 12px 12px;
   }
 
   .note-meta-row {
     grid-template-columns: 1fr 1fr;
   }
 
+  .btn-submit,
+  .btn-cancel-edit,
+  .btn-backup {
+    min-height: 40px;
+  }
+
+  .notes-hub-backup {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .notes-hub-toolbar {
+    padding: 10px 12px;
+  }
+
+  .notes-search-input {
+    min-width: 100%;
+    min-height: 40px;
+  }
+
+  .notes-hub-list {
+    padding: 10px 12px;
+  }
+
+  .notes-hub-group-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  /* Toàn cảnh 12 tháng trên mobile */
+  .year-banner {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .year-banner h2 {
+    font-size: 1.12rem;
+  }
+
+  .year-banner-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .btn-print-year {
+    grid-column: 1 / -1;
+    min-height: 40px;
+  }
+
+  .btn-year-banner {
+    min-height: 40px;
+  }
+
+  .mini-day {
+    padding: 6px 1px;
+    min-height: 36px;
+  }
+
+  /* Công cụ đổi ngày & bảng Lễ Tết / Tiết Khí */
+  .converter-grid {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .conv-box {
+    padding: 12px;
+  }
+
+  .conv-inputs {
+    gap: 6px;
+  }
+
+  .conv-inputs input {
+    min-height: 40px;
+    padding: 6px 8px;
+  }
+
   .scroll-table-wrap {
     max-height: none;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .data-table {
@@ -2339,6 +2707,24 @@ button, a, select, input, textarea {
   .data-table thead th,
   .data-table tbody td {
     padding: 8px 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-title {
+    font-size: 1.15rem;
+  }
+
+  .block-solar-day {
+    font-size: 3.8rem;
+  }
+
+  .hd-hours-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mnav-label {
+    font-size: 0.63rem;
   }
 }
 

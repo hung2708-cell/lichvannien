@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Lịch Vạn Niên Việt Nam (2026 – 2050)</title>
   <meta name="description" content="Bộ Lịch 12 tháng và Lịch Vạn Niên Việt Nam theo thời gian thực từ năm 2026 đến 2050 với đầy đủ Âm lịch, Can Chi, Ngũ Hành Nạp Âm, Ngày/Giờ Hoàng Đạo, 12 Trực, 24 Tiết Khí, Lễ Tết cổ truyền và Sổ Ghi Chú từng ngày.">
   <!-- PWA & iOS Safari -->
@@ -136,6 +136,7 @@
               </div>
               <button type="button" class="block-nav-btn" id="btn-next-day" aria-label="Ngày hôm sau" title="Ngày sau (Phím →)">›</button>
             </div>
+            <div class="block-swipe-hint" aria-hidden="true">‹ Vuốt trái/phải để đổi ngày ›</div>
 
             <!-- Con số Dương lịch cỡ lớn -->
             <div class="block-body">
@@ -250,15 +251,15 @@
             <!-- Thanh chọn nhanh 12 tháng -->
             <div class="quick-months-bar" id="quick-months-bar" aria-label="Chọn nhanh tháng"></div>
 
-            <!-- Tên thứ -->
+            <!-- Thanh tên thứ -->
             <div class="weekday-header">
-              <div>Thứ 2</div>
-              <div>Thứ 3</div>
-              <div>Thứ 4</div>
-              <div>Thứ 5</div>
-              <div>Thứ 6</div>
-              <div class="is-sat">Thứ 7</div>
-              <div class="is-sun">Chủ Nhật</div>
+              <div><span class="wd-full">Thứ 2</span><span class="wd-short">T2</span></div>
+              <div><span class="wd-full">Thứ 3</span><span class="wd-short">T3</span></div>
+              <div><span class="wd-full">Thứ 4</span><span class="wd-short">T4</span></div>
+              <div><span class="wd-full">Thứ 5</span><span class="wd-short">T5</span></div>
+              <div><span class="wd-full">Thứ 6</span><span class="wd-short">T6</span></div>
+              <div class="is-sat"><span class="wd-full">Thứ 7</span><span class="wd-short">T7</span></div>
+              <div class="is-sun"><span class="wd-full">Chủ Nhật</span><span class="wd-short">CN</span></div>
             </div>
 
             <!-- Các ô ngày -->
@@ -396,9 +397,9 @@
             <form id="form-s2l" class="conv-box">
               <h4>Dương lịch → Âm lịch</h4>
               <div class="conv-inputs">
-                <label>Ngày <input type="number" id="s2l-day" min="1" max="31" value="6" required></label>
-                <label>Tháng <input type="number" id="s2l-month" min="1" max="12" value="2" required></label>
-                <label>Năm <input type="number" id="s2l-year" min="1900" max="2100" value="2027" required></label>
+                <label>Ngày <input type="number" inputmode="numeric" id="s2l-day" min="1" max="31" value="6" required></label>
+                <label>Tháng <input type="number" inputmode="numeric" id="s2l-month" min="1" max="12" value="2" required></label>
+                <label>Năm <input type="number" inputmode="numeric" id="s2l-year" min="1900" max="2100" value="2027" required></label>
               </div>
               <button type="submit" class="btn-submit">Đổi sang Âm lịch</button>
               <div class="conv-result" id="s2l-result"></div>
@@ -407,9 +408,9 @@
             <form id="form-l2s" class="conv-box">
               <h4>Âm lịch → Dương lịch</h4>
               <div class="conv-inputs">
-                <label>Ngày <input type="number" id="l2s-day" min="1" max="30" value="1" required></label>
-                <label>Tháng <input type="number" id="l2s-month" min="1" max="12" value="1" required></label>
-                <label>Năm <input type="number" id="l2s-year" min="1900" max="2100" value="2027" required></label>
+                <label>Ngày <input type="number" inputmode="numeric" id="l2s-day" min="1" max="30" value="1" required></label>
+                <label>Tháng <input type="number" inputmode="numeric" id="l2s-month" min="1" max="12" value="1" required></label>
+                <label>Năm <input type="number" inputmode="numeric" id="l2s-year" min="1900" max="2100" value="2027" required></label>
               </div>
               <label class="toggle-chip conv-leap">
                 <input type="checkbox" id="l2s-leap">

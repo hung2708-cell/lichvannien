@@ -385,6 +385,15 @@
       switchView('month');
     } else if (state.view === 'month') {
       renderAllMonthView();
+      if (window.innerWidth <= 768 && !focusNote) {
+        var card = document.getElementById('calendar-block-card');
+        if (card) {
+          var rect = card.getBoundingClientRect();
+          if (rect.top < 0 || rect.top > window.innerHeight * 0.45) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
     } else if (state.view === 'year') {
       renderYearOverview();
     }
@@ -421,6 +430,10 @@
         });
         bar.appendChild(btn);
       })(m);
+    }
+    var activeBtn = bar.querySelector('.qm-btn.is-active');
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function' && window.innerWidth <= 768) {
+      activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
   }
 
