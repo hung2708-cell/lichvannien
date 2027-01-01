@@ -5,7 +5,7 @@
  */
 'use strict';
 
-var CACHE_NAME = 'lich-van-nien-vn-v9';
+var CACHE_NAME = 'lich-van-nien-vn-v10';
 var CORE_ASSETS = [
   './',
   './index.html',

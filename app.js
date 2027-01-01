@@ -11,8 +11,8 @@
   var STORAGE_KEY = 'lich_van_nien_2027_notes_v1';
   var UI_STATE_KEY = 'lich_van_nien_ui_state_v1';
   var nowBoot = new Date();
-  var MIN_YEAR = Math.min(2026, nowBoot.getFullYear());
-  var MAX_YEAR = 2050;
+  var MIN_YEAR = 1900;
+  var MAX_YEAR = 2100;
 
   var CATEGORY_META = {
     personal: { label: 'Cá nhân', cls: 'note-cat-badge--personal' },

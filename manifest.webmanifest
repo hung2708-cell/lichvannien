@@ -1,7 +1,7 @@
 {
-  "name": "Lịch Vạn Niên Việt Nam (2026–2050)",
+  "name": "Lịch Vạn Niên Việt Nam (1900–2100)",
   "short_name": "Lịch Vạn Niên",
-  "description": "Lịch Vạn Niên cổ truyền Việt Nam 2026–2050: Âm Dương lịch chính xác UTC+7, Can Chi, Nạp Âm, Ngày/Giờ Hoàng Đạo, 12 Trực, 24 Tiết Khí và Sổ Ghi Chú từng ngày hoạt động offline.",
+  "description": "Lịch Vạn Niên cổ truyền Việt Nam 200 năm (1900–2100): Âm Dương lịch chính xác UTC+7, Can Chi, Nạp Âm, Ngày/Giờ Hoàng Đạo, 12 Trực, 24 Tiết Khí, Kho Văn Khấn, Thước Lỗ Ban và Sổ Ghi Chú từng ngày hoạt động offline.",
   "lang": "vi",
   "dir": "ltr",
   "start_url": "./",
