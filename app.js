@@ -1090,9 +1090,9 @@
         });
         saveNotes();
         renderNotesHub();
-        alert('Đã nhập thành công ' + added + ' ghi chú mới!');
+        showCalModal('Nhập sao lưu thành công', 'Đã nhập thành công ' + added + ' ghi chú mới!');
       } catch (err) {
-        alert('File sao lưu không hợp lệ. Vui lòng chọn đúng file .json đã xuất từ ứng dụng.');
+        showCalModal('Lỗi sao lưu', 'File sao lưu không hợp lệ. Vui lòng chọn đúng file .json đã xuất từ ứng dụng.');
       }
     };
     reader.readAsText(file, 'utf-8');
@@ -1384,6 +1384,36 @@
       if (e.key === 'ArrowRight') shiftSelectedDay(1);
     });
   }
+
+  // --- Popup thông báo mang phong cách Tờ Lịch Block ---
+  function showCalModal(title, message) {
+    var backdrop = document.getElementById('cal-modal-backdrop');
+    var titleEl = document.getElementById('cal-modal-title');
+    var bodyEl = document.getElementById('cal-modal-body');
+    var okBtn = document.getElementById('cal-modal-ok');
+    if (!backdrop || !bodyEl) {
+      showToast(message, 4500);
+      return;
+    }
+    if (titleEl) titleEl.textContent = (title || 'THÔNG BÁO').toUpperCase();
+    bodyEl.textContent = String(message || '');
+    backdrop.hidden = false;
+
+    function close() {
+      backdrop.hidden = true;
+      if (okBtn) okBtn.removeEventListener('click', close);
+      backdrop.removeEventListener('click', onBackdropClick);
+    }
+    function onBackdropClick(e) {
+      if (e.target === backdrop) close();
+    }
+    if (okBtn) {
+      okBtn.addEventListener('click', close);
+      okBtn.focus();
+    }
+    backdrop.addEventListener('click', onBackdropClick);
+  }
+  window.showCalModal = showCalModal;
 
   // --- PWA: Service Worker & Nút Cài Đặt App ---
   var toastTimer = null;

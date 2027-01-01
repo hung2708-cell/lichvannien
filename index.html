@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <!-- Nền họa tiết Trống Đồng Đông Sơn tinh tế -->
@@ -661,6 +661,21 @@
       <span class="mnav-label">Tra cứu</span>
     </button>
   </nav>
+
+  <!-- Popup thông báo mang phong cách Tờ Lịch Block cổ truyền -->
+  <div class="cal-modal-backdrop" id="cal-modal-backdrop" hidden>
+    <div class="cal-modal" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
+      <div class="cal-modal-clamp">
+        <span class="clamp-ring"></span>
+        <span class="cal-modal-title" id="cal-modal-title">THÔNG BÁO</span>
+        <span class="clamp-ring"></span>
+      </div>
+      <div class="cal-modal-body" id="cal-modal-body"></div>
+      <div class="cal-modal-actions">
+        <button type="button" class="btn-submit" id="cal-modal-ok">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast hướng dẫn cài đặt PWA trên iOS / thông báo nhanh -->
   <div class="pwa-toast" id="pwa-toast" role="status" aria-live="polite" hidden></div>

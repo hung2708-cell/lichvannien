@@ -53,15 +53,19 @@
     var n = Math.round(Number(num) || 0);
     return n.toLocaleString('vi-VN') + 'đ';
   }
-  function notify(msg) {
+  function notify(msg, title) {
+    if (typeof window.showCalModal === 'function' && title) {
+      window.showCalModal(title, msg);
+      return;
+    }
     var toast = document.getElementById('pwa-toast');
     if (toast) {
       toast.textContent = msg;
       toast.hidden = false;
       clearTimeout(toast._extraTimer);
       toast._extraTimer = setTimeout(function () { toast.hidden = true; }, 3200);
-    } else {
-      alert(msg);
+    } else if (typeof window.showCalModal === 'function') {
+      window.showCalModal('Thông báo', msg);
     }
   }
   function getActiveYear() {
