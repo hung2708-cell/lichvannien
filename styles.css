@@ -2192,13 +2192,16 @@ button, a, select, input, textarea {
 @media (max-width: 768px) {
   html {
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
+    overflow-y: auto;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -2211,7 +2214,7 @@ button, a, select, input, textarea {
   .site-header {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .nav-tabs {
@@ -2242,7 +2245,7 @@ button, a, select, input, textarea {
     width: 100%;
     max-width: 100%;
     padding: 6px 6px 14px;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .header-inner {
